@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0" />
+  <title>Stencil Component Starter</title>
+
+  <script type="module" src="/build/practice-stencil.esm.js"></script>
+  <script nomodule src="/build/practice-stencil.js"></script>
+</head>
+
+<body>
+  <demo-component name=""></demo-component>
+
+  <user-card name="Syed Abdul" email="syed@gmail.com"></user-card>
+  <user-card name="Syed Abdul Rehman" email="rehman@gmail.com"></user-card>
+  <user-card name="Syed Ali" email="ali@gmail.com"></user-card>
+
+  <event-emitter id="myEmitter"></event-emitter>
+  <div id="display"></div>
+
+  <script>
+    const emitter = document.getElementById('myEmitter');
+    const display = document.getElementById('display');
+
+    emitter.addEventListener('clicked', (event) => {
+      display.textContent = event.detail;
+    });
+  </script>
+</body>
+
+</html>

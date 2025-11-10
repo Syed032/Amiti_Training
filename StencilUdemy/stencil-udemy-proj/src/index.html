@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0" />
+  <title>Stencil Component Starter</title>
+
+  <style>
+    body {
+      font-family: sans-serif;
+    }
+
+    .side-nav ul {
+      list-style: none;
+    }
+
+    .side-nav a {
+      text-decoration: none;
+      /* color: dark rgb(205, 143, 26); */
+    }
+
+    a {
+      color: darkgoldenrod;
+    }
+
+    .side-nav li {
+      margin: 1rem 0;
+    }
+  </style>
+
+  <script type="module" src="/build/stencil-udemy-proj.esm.js"></script>
+  <script nomodule src="/build/stencil-udemy-proj.js"></script>
+
+</head>
+
+<body>
+  <button id="side-drawer-btn">Open Menu</button>
+  <side-drawer title="Main menu">
+    <nav class="side-nav">
+      <ul>
+        <li><a href="#">A link</a></li>
+        <li><a href="#">Another link</a></li>
+        <li><a href="#">One more link</a></li>
+      </ul>
+    </nav>
+  </side-drawer>
+
+  <script>
+    const sideBtn = document.querySelector('#side-drawer-btn')
+    const sideDraw = document.querySelector('side-drawer')
+
+    sideBtn.addEventListener('click', () => {
+      if (!sideDraw.open) {
+        sideDraw.open = true;
+        
+      }
+    });
+
+    
+    setTimeout(() => {
+      sideDraw.title = "It changed..."
+    }, 5000);
+  </script>
+</body>
+
+</html>

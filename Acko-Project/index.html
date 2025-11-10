@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acko - Responsive Redesign</title>
+    <!-- Using Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        /* Base styles (Mobile First) */
+        :root {
+            --dark-purple: rgb(20, 15, 46);
+            --medium-purple: rgb(89, 53, 190);
+            --accent-green: rgb(23, 255, 136);
+            --light-text: #ffffff;
+            --dark-text: #2c2c2c;
+            --card-bg: rgb(230, 225, 236);
+            --max-width: 1200px;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        /* Global Reset and Utility */
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+
+            color: var(--dark-text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 16px;
+            /* Responsive horizontal padding */
+            box-sizing: border-box;
+        }
+
+        /* SECTION 1: Top Banner, Navbar, Hero, Card Grid (Dark Background) */
+        .section1 {
+            background: linear-gradient(to bottom, var(--dark-purple), rgb(24, 18, 54), rgb(33, 25, 77), var(--medium-purple));
+            color: var(--light-text);
+            padding-bottom: 40px;
+        }
+
+        /* Info Banner */
+        .info-banner {
+            background-color: rgb(77, 48, 160);
+            text-align: center;
+            padding: 8px 16px;
+            font-size: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            /* Allows text to wrap on very small screens */
+            gap: 5px;
+        }
+
+        .info-banner p {
+            margin: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--dark-purple);
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 16px;
+        }
+
+        .nav-links {
+            display: none;
+            /* Hidden by default on mobile */
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 12px;
+            text-align: center;
+            white-space: nowrap;
+            /* Prevent button text from wrapping */
+            height: 100%;
+            /* Auto height */
+        }
+
+        .btn-claim {
+            background-color: transparent;
+            border: 1px solid white;
+        }
+
+        .btn-login {
+            background-color: rgb(15, 164, 87);
+            border: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 40px 0 60px 0;
+            text-align: center;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            color: var(--accent-green);
+            margin-bottom: 5px;
+        }
+
+        .hero-title {
+            font-size: 28px;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            gap: 15px;
+            padding: 0 16px;
+            /* Consistent with container padding */
+            /* Mobile: Stack cards in a single column */
+            grid-template-columns: 1fr;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            color: var(--dark-text);
+            padding: 15px;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            min-height: 150px;
+            /* Use min-height instead of fixed height */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-header {
+            z-index: 10;
+            position: relative;
+        }
+
+        .card-title {
+            font-size: 16px;
+            margin: 5px 0 3px 0;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .card-badge {
+            display: inline-block;
+            background: linear-gradient(to right, rgb(106, 73, 197), rgb(168, 106, 223));
+            color: var(--light-text);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* Card Decoration/Image Placeholder (Responsive Scaling) */
+        .card-deco {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 80px;
+            /* Mobile size */
+            height: auto;
+            max-width: 40%;
+            pointer-events: none;
+            object-fit: contain;
+            transform: translate(10%, 10%);
+            /* Adjusted for mobile view */
+        }
+
+        .card-deco.car,
+        .card-deco.bike {
+            width: 100px;
+        }
+
+        .card-deco.small {
+            width: 60px;
+        }
+
+        /* Arrow Link */
+        .card-link {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background-color: white;
+            color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .card:hover .card-link {
+            background-color: rgb(79, 48, 170);
+            color: white;
+        }
+
+        /* Small White Text */
+        .small-white-text {
+            color: white;
+            font-size: 10px;
+            text-align: center;
+            padding: 20px 0;
+            opacity: 0.6;
+        }
+
+        /* Video Section */
+        .video {
+            padding: 20px 16px;
+            text-align: center;
+        }
+
+        .video-image {
+            width: 100%;
+            max-width: 1100px;
+            height: auto;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        /* Car Ownership Section */
+        .ownership-detail {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 16px 0;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .part1 h2 {
+            font-size: 24px;
+            color: white;
+            margin: 0;
+        }
+
+        .part2 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .part2 p {
+            font-size: 11px;
+            color: white;
+            margin: 0;
+        }
+
+        .poweredby-img {
+            height: 20px;
+            width: auto;
+        }
+
+        /* Second Card Row (Car services) */
+        .rows {
+            display: grid;
+            grid-template-columns: 1fr;
+            /* Mobile: Single column */
+            gap: 15px;
+            padding: 20px 16px 60px;
+        }
+
+        /* SECTION 2: Challan Cards */
+        .section2 {
+            background-color: rgb(245, 245, 245);
+            padding: 40px 0;
+        }
+
+        .long-card-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            /* Mobile: Single column */
+            gap: 20px;
+            padding: 0 16px;
+        }
+
+        .challan-card {
+            display: flex;
+            flex-direction: column;
+            /* Mobile: Stack content above image */
+            background-color: #ffffff;
+            border-radius: 15px;
+            /* Smaller radius for mobile */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .content-section {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+            /* Reset min-width to allow shrinking */
+        }
+
+        .content-section h2 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+            /* Override previous white color from section1 */
+        }
+
+        .content-section p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .check-button {
+            padding: 10px 15px;
+            border: 1px solid black;
+            background-color: #ffffff;
+            color: black;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 6px;
+            max-width: 100%;
+            /* Full width on mobile */
+            width: fit-content;
+        }
+
+        .image-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 150px;
+            /* Smaller min-height on mobile */
+            padding: 20px 0;
+        }
+
+        .image-section img {
+            max-width: 70%;
+            height: auto;
+            /* Removed fixed height/width and transform */
+        }
+
+        /* SECTION 3: Steal Deal (USER'S ORIGINAL STYLES) */
+        .section3 {
+            background-image: url('images/box.webp');
+            height: 300px;
+            width: 100%;
+        }
+
+        .steal-deal-text {
+            font-family: Arial, sans-serif;
+            font-size: 36px;
+            font-weight: bold;
+            color: black;
+            /* default text color */
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(to right, rgb(115, 53, 212), rgb(174, 51, 195), rgb(211, 49, 184));
+            /* dark → medium → light */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .content-container {
+            position: relative;
+            left: 550px;
+            top: -350px;
+        }
+
+        .box-container {
+            /* This is a structural container, the background image is on .section3 */
+        }
+
+        /* SECTION 4: Black Box (Numbers) (USER'S ORIGINAL STYLES) */
+        .section4 {
+            /* No dedicated background color for the section wrapper */
+        }
+
+        .black-box-container {
+            background-color: black;
+            height: 500px;
+            width: 100%;
+        }
+
+        .black-mobile {
+            height: 290px;
+            width: 360px;
+            transform: translateX(780px) translateY(210px);
+        }
+
+        .black-box-content {
+            position: relative;
+            bottom: 300px;
+            left: 70px;
+        }
+
+        /* Scoped h1/h2 styles for section 4's black box content */
+        .black-box-content h2 {
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            font-size: 32px;
+        }
+
+        .black-box-content h1 {
+            color: grey;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            /* Correcting 'to-top' to 'to bottom' for standard gradient direction */
+            background: linear-gradient(to bottom, rgb(61, 61, 61), rgb(109, 109, 109), rgb(166, 166, 166));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #eight {
+            font-size: 70px;
+        }
+
+        #crore {
+            font-size: 60px;
+        }
+
+        #users {
+            font-size: 40px;
+            /* Setting a size for consistency if needed, though not in snippet */
+        }
+
+        .black-green-button {
+            background-color: rgb(15, 164, 87);
+            width: 200px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            justify-items: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 20px;
+            border-radius: 10px;
+            color: white;
+            /* Ensure text is white */
+        }
+
+        /* SECTION 5: Footer (USER'S ORIGINAL STYLES) */
+        .section5 {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #121212;
+            color: #fff;
+            padding: 40px 60px;
+            margin-top: -240px
+        }
+
+        /* Footer top */
+        .footer-top {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            height: 24px;
+            width: 100px;
+            margin-bottom: 10px;
+        }
+
+        .footer-top h3 {
+            font-size: 14px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .footer-top p {
+            font-size: 11px;
+            line-height: 1.5;
+            color: #ccc;
+            margin-bottom: 5px;
+        }
+
+        .sub-company {
+            font-size: 10px;
+            color: #bbb;
+        }
+
+        /* Social media */
+        .social-media-icon {
+            text-align: center;
+            margin: 20px 0 40px;
+        }
+
+        .social-media-icon a {
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 22px;
+            color: #fff;
+            transition: color 0.3s ease;
+            position: relative;
+            left: 400px;
+            top: -180px;
+        }
+
+        .social-media-icon a:hover {
+            color: #8e44ad;
+            /* Purple hover */
+        }
+
+        /* Footer links */
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            padding-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 180px;
+            margin-top: 20px;
+        }
+
+        .footer-column h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #bbb;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 6px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: #fff;
+        }
+
+        /* Bottom bar */
+        .bottom-bar {
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+            border-top: 1px solid #333;
+            padding: 15px 0;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* MOBILE TO TABLET (>= 481px)                     */
+        /* -------------------------------------------------------------------------- */
+        @media (min-width: 481px) {
+            .hero-title {
+                font-size: 38px;
+            }
+
+            /* Card Grid: 2 columns */
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* Secondary Cards (Car Services): 2 columns */
+            .rows {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* Challan Cards: horizontal layout */
+            .challan-card {
+                flex-direction: row;
+                border-radius: 20px;
+            }
+
+            .content-section {
+                flex: 2;
+                /* Give more space to content */
+                padding: 40px;
+            }
+
+            .image-section {
+                flex: 1;
+                min-height: 200px;
+            }
+
+            .image-section img {
+                max-width: 80%;
+            }
+
+            /* Section 4 Numbers (Tablet) */
+            /* Removed my previous responsive overrides to stick to user's absolute positioning */
+            /* Footer: 3 columns */
+            .footer-links {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* TABLET TO DESKTOP (>= 769px)                    */
+        /* -------------------------------------------------------------------------- */
+        @media (min-width: 769px) {
+            .container {
+                padding: 0 40px;
+                /* Less padding on larger screens */
+            }
+
+            .navbar-content {
+                padding: 0;
+            }
+
+            /* Navbar: Show full links */
+            .nav-links {
+                display: flex;
+                gap: 25px;
+                flex-grow: 1;
+                align-items: center;
+                margin-left: 30px;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
+            .nav-buttons {
+                gap: 15px;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .btn-claim {
+                width: 100px;
+            }
+
+            .btn-login {
+                width: 70px;
+            }
+
+            .hero-title {
+                font-size: 45px;
+                margin-bottom: 80px;
+            }
+
+            /* Card Grid: 4 columns */
+            .card-grid {
+                grid-template-columns: repeat(4, 1fr);
+                padding: 0;
+            }
+
+            /* The small cards (Travel, AirPass) should occupy roughly the space of one large card. */
+            .small-card {
+                min-height: 170px;
+            }
+
+            .rows {
+                grid-template-columns: repeat(3, 1fr);
+                padding: 50px 0;
+            }
+
+            /* Challan Cards: full desktop size */
+            .long-card-row {
+                padding: 0;
+            }
+
+            .challan-card {
+                width: 100%;
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+
+            .content-section {
+                padding: 60px;
+            }
+
+            .content-section h2 {
+                font-size: 32px;
+            }
+
+            .content-section p {
+                font-size: 16px;
+            }
+
+            .image-section img {
+                max-width: 250px;
+                height: 280px;
+            }
+
+            /* Sections 3, 4, 5 Desktop Overrides: Removed to rely on user's fixed/absolute positioning styles */
+        }
+    </style>
+</head>
+
+<body>
+    <section class="section1">
+        <!-- Top Info Banner -->
+        <div class="info-banner">
+            <!-- Using a standard icon class for responsive styling -->
+            <i class="fa-solid fa-indian-rupee-sign" style="color: white;"></i>
+            <p style="color: white;">Recent <span style="color: orange;">GST changes will not impact </span>car and bike
+                insurance prices. Don't delay renewing your policy.
+            </p>
+        </div>
+        <!-- Navbar -->
+        <header class="navbar">
+            <div class="container navbar-content">
+                <!-- Removed inline style -->
+                <img src="images/logo.svg" alt="Acko Logo" style="height: 24px; width: 100px;">
+                <nav class="nav-links">
+                    <a href="#">Products</a>
+                    <a href="#">Renewals</a>
+                    <a href="#">Claims</a>
+                    <a href="#">Resources</a>
+                    <a href="#">Enterprise</a>
+                    <a href="#">Support</a>
+                </nav>
+                <div class="nav-buttons">
+                    <a href="#" class="btn btn-claim">Raise a claim</a>
+                    <a href="#" class="btn btn-login">Login</a>
+                </div>
+            </div>
+        </header>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <p class="hero-subtitle">We are India's #1* insurance app</p>
+                <h1 class="hero-title">Trusted protection. Honest prices.</h1>
+            </div>
+        </section>
+        <!-- Card Grid Section -->
+        <div class="container">
+            <!-- Simplified card structure: all cards are direct children of the grid container -->
+            <div class="card-grid">
+                <!-- Card 1: Car -->
+                <div class="card large-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Car</h2>
+                        <p class="card-subtitle">Buy or renew policy</p>
+                        <span class="card-badge">No GST impact</span>
+                    </div>
+                    <!-- Image elements now have max-width and auto height via CSS -->
+                    <img src="images/1stCar.webp" alt="Car icon" class="card-deco car">
+                    <a href="#" class="card-link">&rarr;</a>
+                </div>
+                <!-- Card 2: Brand new car? -->
+                <div class="card large-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Brand new car?</h2>
+                        <p class="card-subtitle">Save big on insurance</p>
+                        <span class="card-badge">GST benefits included</span>
+                    </div>
+                    <img src="images/2ndCar.webp" alt="New car icon" class="card-deco car">
+                    <a href="#" class="card-link">&rarr;</a>
+                </div>
+                <!-- Card 3: Bike -->
+                <div class="card large-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Bike</h2>
+                        <p class="card-subtitle">Insure in 1 min</p>
+                        <span class="card-badge">No GST impact</span>
+                    </div>
+                    <img src="images/1stBike.webp" alt="Bike icon" class="card-deco bike">
+                    <a href="#" class="card-link">&rarr;</a>
+                </div>
+                <!-- Card 4: Travel -->
+                <div class="card small-card travel-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Travel</h2>
+                        <p class="card-subtitle">Visa included</p>
+                        <span class="card-badge">Pay &#8377;0 in tax</span>
+                    </div>
+                    <img src="images/1stFlight.webp" alt="Flight icon" class="card-deco small">
+                    <a href="#" class="card-link">&rarr;</a>
+                </div>
+                <!-- Card 5: AirPass -->
+                <div class="card small-card airpass-card">
+                    <div class="card-header">
+                        <h2 class="card-title">AirPass</h2>
+                        <p class="card-subtitle">For domestic flights</p>
+                        <span class="card-badge">Just launched</span>
+                    </div>
+                    <img src="images/2ndFlight.webp" alt="Flight icon" class="card-deco small">
+                    <a href="#" class="card-link">&rarr;</a>
+                </div>
+                <!-- Card 6: Health -->
+                <div class="card large-card health-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Health</h2>
+                        <p class="card-subtitle">100% bills covered</p>
+                        <span class="card-badge">Avail 0% GST</span>
+                    </div>
+                    <img src="images/Hospital.webp" alt="Hospital icon" class="card-deco bike">
+                    <a href="#" class="card-link">&rarr;</a>
+                </div>
+                <!-- Card 7: Life -->
+                <div class="card large-card life-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Life</h2>
+                        <p class="card-subtitle">Flexible coverage</p>
+                        <span class="card-badge">Avail 0% GST</span>
+                    </div>
+                    <img src="images/Umbrella.webp" alt="Umbrella icon" class="card-deco bike">
+                    <a href="#" class="card-link">&rarr;</a>
+                </div>
+            </div>
+        </div>
+        <div class="small-white-text">UID:6099 | ARN:L0110|T&C apply</div>
+        <div class="video">
+            <img src="images/video.png" alt="Video Placeholder for Acko" class="video-image">
+        </div>
+        <div class="ownership-detail">
+            <!-- Removed inline styles -->
+            <div class="part1">
+                <h2>Car ownership made easy</h2>
+            </div>
+            <div class="part2">
+                <p>Powered by</p>
+                <img src="images/poweredby.svg" alt="Powered by logo" class="poweredby-img">
+            </div>
+        </div>
+        <div class="container">
+            <!-- Used card class for consistency -->
+            <div class="rows card-grid">
+                <!-- Card 1: Car service -->
+                <div class="card large-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Car service with free pickup and drop</h2>
+                        <p class="card-subtitle">Expert care for your car</p>
+                        <span class="card-badge">50+ quality checks</span>
+                    </div>
+                    <img src="images/downcar1.webp" alt="Car service icon" class="card-deco car">
+                    <a href="#" class="card-link">&rarr;</a>
+                </div>
+                <!-- Card 2: Book a new car -->
+                <div class="card large-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Book a new car</h2>
+                        <p class="card-subtitle">Explore over 10,000+ cars</p>
+                        <span class="card-badge">Up to &#8377;80,000 off</span>
+                    </div>
+                    <img src="images/downcar2.webp" alt="New car icon" class="card-deco car">
+                    <a href="#" class="card-link">&rarr;</a>
+                </div>
+                <!-- Card 3: Sell your car -->
+                <div class="card large-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Sell your car</h2>
+                        <p class="card-subtitle">&#8377;15,000 exchange bonus</p>
+                        <span class="card-badge">Best resale price</span>
+                    </div>
+                    <img src="images/downcar3.webp" alt="Sell car icon" class="card-deco bike">
+                    <a href="#" class="card-link">&rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SECTION 2: Long Cards -->
+    <div class="section2">
+        <div class="container long-card-row">
+            <!-- Card 1: Challans -->
+            <div class="challan-card">
+                <div class="content-section">
+                    <h2>Do you have pending challans? Let's find out.</h2>
+                    <p>Check and pay your challans on the app to unlock better prices on insurance</p>
+                    <button class="check-button">Check pending challans</button>
+                </div>
+                <div class="image-section">
+                    <img src="images/phone1st.webp" alt="Phone screen showing challans">
+                </div>
+            </div>
+            <!-- Card 2: ABHA Cards -->
+            <div class="challan-card">
+                <div class="content-section">
+                    <h2>Do you and your family have ABHA cards.</h2>
+                    <p>It is already mandatory is AIIMS and will soon be mandatory for admission and insurance in all
+                        hospitals, clinics and diagnostic centres in India.
+                    </p>
+                    <button class="check-button">Create ABHA cards fro FREE</button>
+                </div>
+                <div class="image-section">
+                    <img src="images/phone2nd.webp" alt="Phone screen showing ABHA card">
+                </div>
+            </div>
+            <!-- Card 3: Safety Net -->
+            <div class="challan-card">
+                <div class="content-section">
+                    <h2>Are you prepared for an emergency? Add your details to stay prepared.</h2>
+                    <p>Get immediate ambulance and medical support on the app</p>
+                    <button class="check-button">Activate Safety Net</button>
+                </div>
+                <div class="image-section">
+                    <img src="images/phone3rd.webp" alt="Phone screen showing Safety Net feature">
+                </div>
+            </div>
+            <!-- Card 4: Frequent Flyer -->
+            <div class="challan-card">
+                <div class="content-section">
+                    <h2>Frequent flyer? Get your visa and travel insurance in one go.</h2>
+                    <p>Get expert visa support and customised plans on the app.</p>
+                    <button class="check-button">Apply for a visa</button>
+                </div>
+                <div class="image-section">
+                    <img src="images/phone4th.webp" alt="Phone screen showing travel visa">
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- SECTION 3: Steal Deal -->
+    <div class="section3">
+
+        <div class="box-container">
+            <img src="images/box.webp" alt="" style="height: 450px; width: 100%;">
+
+        </div>
+
+        <div class="content-container">
+
+            <div class="box-content">
+
+                <h2 class="steal-deal-text">Want a <span class="gradient-text">#StealDeal</span> for your next <br>
+                    purchase?</h2>
+
+                <p>Get coupons now. Buy when you are ready.</p>
+
+            </div>
+
+            <div class="box-mobile">
+                <input type="text" placeholder="+91 Enter phone number"
+                    style="width: 200px; height: 30px; border-radius: 1px solid black; font-size: 15px; border-radius: 10px;">
+                <button
+                    style="height: 37px; width: 200px; background-color: rgb(15, 164, 87); border-radius: 10px; font-family: Arial, Helvetica, sans-serif; color: white; font-weight: bold;">Unlock
+                    coupons</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="section4">
+
+        <div class="black-box-container">
+            <img src="images/blackbox.png" alt="" class="black-mobile">
+
+        </div>
+
+        <div class="black-box-content">
+
+            <h2>Our numbers speak louder than words</h2>
+
+            <h1><span id="eight">8</span><span id="crore">crore</span><span id="users"> users.</span></h1>
+            <a href="#" class="black-green-button">Get the app link</a>
+
+        </div>
+
+    </div>
+
+    <div class="section5">
+
+        <div class="container">
+
+            <div class="footer-top">
+                <img src="images/acko.svg" alt="Acko Logo" class="footer-logo">
+
+                <h3>Acko Technology & Services Private Limited</h3>
+
+                <p>#36/5, Hustlehub One East, Somasandrapalya, 27th Main Rd, Sector 2, HSR Layout,
+                    Bengaluru, Karnataka 560102
+                </p>
+
+                <h3>Acko Group Companies:</h3>
+
+                <p class="sub-company">Acko General Insurance Limited</p>
+
+                <p class="sub-company">Acko Life Insurance Limited</p>
+
+            </div>
+
+            <div class="social-media-icon">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+
+            </div>
+
+            <div class="footer-links">
+
+                <div class="footer-column">
+
+                    <h3>Products</h3>
+                    <a href="#">Motor Insurance</a>
+                    <a href="#">Car Insurance</a>
+                    <a href="#">Bike Insurance</a>
+                    <a href="#">Health Insurance</a>
+                    <a href="#">Travel Insurance</a>
+                    <a href="#">International Travel Insurance</a>
+                    <a href="#">Life Insurance</a>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h3>Company</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Board of Directors</a>
+                    <a href="#">Customer Stories</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Media Kit</a>
+                    <a href="#">All Resources</a>
+                    <a href="#">Articles</a>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h3>Legal</h3>
+                    <a href="#">Financials & Disclosures</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h3>Support</h3>
+                    <a href="#">Contact Us</a>
+
+                </div>
+
+            </div>
+
+            <div class="bottom-bar">
+                © 2025 ACKO Technology & Services Private Limited. All rights reserved.
+
+            </div>
+
+        </div>
+
+    </div>
+</body>
+
+</html>

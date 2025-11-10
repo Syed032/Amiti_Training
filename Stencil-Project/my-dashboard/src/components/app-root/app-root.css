@@ -1,0 +1,71 @@
+:host {
+  --bg-light: #f4f6f8;
+  --text-light: #000;
+  --bg-dark: #121212;
+  --text-dark: #fff;
+  transition: all 0.3s ease;
+}
+
+/* 🌞 Light Mode */
+.dashboard-container {
+  text-align: center;
+  padding: 20px;
+  background-color: var(--bg-light);
+  color: var(--text-light);
+  min-height: 100vh;
+}
+
+/* 🌙 Dark Mode */
+:host(.dark-mode) .dashboard-container {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* Buttons */
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.button-container button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.button-container button:hover {
+  background-color: #0056b3;
+}
+
+
+
+.app-container {
+  text-align: center;
+  margin-top: 50px;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  color: #4CAF50;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.theme-toggle:hover {
+  background-color: #0056b3;
+}

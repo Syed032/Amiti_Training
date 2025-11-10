@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        div{
+            height: 200px;
+            width: 200px;
+            background-color: brown;
+            color: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+
+            position: absolute;
+            top: 150px;
+            left: 300px;
+
+            animation-name: colorAnimate;
+            animation-duration: 1s;
+            animation-timing-function: ease-in;
+            animation-iteration-count: infinite;
+            animation-delay: 0s;
+
+            animation-direction: alternate;
+
+            transition-property: all;
+            transition-duration: 2s;
+            transition-timing-function: ease-in;
+            transform: translate(400px);
+
+;
+
+        }
+
+        @keyframes colorAnimate {
+            from{left: 0px}
+            to{left: 400px;}
+            
+        }
+    </style>
+</head>
+<body>
+    <div>
+        Hello World..
+    </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+body{
+    color: burlywood;
+}
+
+h3{
+    color: blueviolet;
+}
+
+h4{
+    color: chartreuse;
+}
+
+
+a:link{
+    color: blue;
+    background-color: transparent;
+    text-decoration: none;
+}
+
+a:visited{
+    color: green;
+    background-color: transparent;
+    text-decoration: none;
+}
+
+a:hover{
+    color: brown;
+    background-color: transparent;
+    text-decoration: none;
+}
+
+a:active{
+    color: yellow;
+    background-color: transparent;
+    text-decoration: underline;
+}
