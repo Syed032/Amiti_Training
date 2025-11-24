@@ -1,0 +1,6 @@
+package com.amitihiber.util;
+
+public class HibernateUtil {
+	private static SessionFactory factory;
+
+}

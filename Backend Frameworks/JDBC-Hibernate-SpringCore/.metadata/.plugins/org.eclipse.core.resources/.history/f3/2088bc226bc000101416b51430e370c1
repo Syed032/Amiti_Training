@@ -1,0 +1,41 @@
+package com.amitihiber.service;
+
+import java.util.List;
+
+import com.amitihiber.DAO.StudentDao;
+import com.amitihiber.Entities.Student;
+
+public class StudentService {
+
+    private StudentDao studentDao = new StudentDao();
+
+    // Add a new student
+    public void addStudent(String name, String city) {
+        Student s1 = new Student();
+        s1.setName(name);
+        s1.setCity(city);
+        studentDao.saveStudent(s1);
+    }
+
+    // Show all students
+    public void showAllStudents() {
+        List<Student> list = studentDao.getAllStudent();
+        list.forEach(System.out::println);
+    }
+
+    // Update student city
+    public void updateCity(int id, String newCity) {
+        Student s2 = studentDao.getStudent(id);
+        if (s2 != null) {
+            s2.setCity(newCity);
+            studentDao.updateStudent(s2);
+        } else {
+            System.out.println("Student not found with ID: " + id);
+        }
+    }
+
+    // Delete student
+    public void removeStudent(int id) {
+        studentDao.deleteStudent(id);
+    }
+}

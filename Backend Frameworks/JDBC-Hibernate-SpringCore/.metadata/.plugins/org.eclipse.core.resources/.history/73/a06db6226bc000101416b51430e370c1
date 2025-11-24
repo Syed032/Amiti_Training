@@ -1,0 +1,5 @@
+package com.amitihiber.util;
+
+public class HibernateUtil {
+
+}

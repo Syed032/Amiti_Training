@@ -1,0 +1,22 @@
+package com.springcore.ci;
+
+public class Person {
+	private String pName;
+	private int pId;
+	
+	public Person(String pName, int pId) {
+		super();
+		this.pName = pName;
+		this.pId = pId;
+	}
+
+	@Override
+	public String toString() {
+		return "Person [pName=" + pName + ", pId=" + pId + "]";
+	}
+	
+	
+	
+	
+
+}

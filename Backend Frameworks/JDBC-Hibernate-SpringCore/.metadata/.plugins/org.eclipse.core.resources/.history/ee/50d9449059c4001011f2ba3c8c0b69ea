@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/util
+           http://www.springframework.org/schema/util/spring-util.xsd">
+
+    <!-- Standalone List -->
+    <util:list list-class="java.util.LinkedList" id="mybestfriends">
+        <value>Syed</value>
+        <value>Abdul</value>
+        <value>Rehman</value>
+        <value>Manzoor</value>
+    </util:list>
+    
+    <util:list list-class="java.util.HashMap" id="myfees">
+    	<entry key="spring" value="8000"/>
+    	<entry key="hibernate" value="7000"/>
+    	<entry key="jdbc" value="6000"/>
+    	<entry key="sql" value="5000"/>
+    </util:list>
+
+    <bean id="person1" class="com.springcore.standalone.collections.Person">
+        <property name="friends" ref="mybestfriends" />
+    </bean>
+    
+    <bean id="person1" class="com.springcore.standalone.collections.Person">
+    	<property name="friends" ref="myfees"></property>
+    </bean>
+
+</beans>

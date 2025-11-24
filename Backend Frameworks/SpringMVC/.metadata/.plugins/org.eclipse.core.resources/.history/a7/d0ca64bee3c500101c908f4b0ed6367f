@@ -1,0 +1,72 @@
+package springmvc1.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import springmvc1.model.User;
+
+@Controller
+public class ContactController {
+	
+	@RequestMapping("/contact")
+	public String showForm()
+	{
+		return "contact";
+		
+		
+	}
+	
+	@RequestMapping(path="processform",method=RequestMethod.POST)
+	public String handleForm(@RequestParam("email") String uemail,@RequestParam("name") String uname,@RequestParam("pass") String upass, Model model )
+	{
+		User user=new User();
+		user.setEmail(uemail);
+		user.setName(uname);
+		user.setPass(upass);
+		
+		model.addAttribute(user);
+		return "success";
+	}
+
+}
+
+
+
+
+//package springmvc1.controller;
+//
+//import org.springframework.stereotype.Controller;
+//import org.springframework.ui.Model;
+//import org.springframework.web.bind.annotation.RequestMapping;
+//import org.springframework.web.bind.annotation.RequestMethod;
+//import org.springframework.web.bind.annotation.RequestParam;
+//
+//@Controller   // >>> Topic: Spring MVC Form Handling using @RequestParam
+//public class ContactController {
+//	
+//	// >>> Shows Contact Form Page (View: contact.jsp)
+//	@RequestMapping("/contact")
+//	public String showForm()
+//	{
+//		return "contact";
+//	}
+//	
+//	// >>> Handles Form Submission & Reads Data using @RequestParam
+//	@RequestMapping(path="processform", method=RequestMethod.POST)
+//	public String handleForm(@RequestParam("email") String uemail,
+//						     @RequestParam("name") String uname,
+//						     @RequestParam("pass") String upass,
+//						     Model model )
+//	{
+//		// >>> Sending form data to view page using Model
+//		model.addAttribute("name", uname);
+//		model.addAttribute("email", uemail);
+//		model.addAttribute("password", upass);
+//		
+//		return "success";   // >>> View Name
+//	}
+//}
+

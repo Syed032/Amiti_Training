@@ -1,0 +1,17 @@
+package springmvc1.dao;
+
+import org.springframework.orm.hibernate5.HibernateTemplate;
+
+import springmvc1.model.User;
+
+public class UserDao {
+	
+	
+	private HibernateTemplate hibernateTemplate;
+	public int saveUser(User user)
+	{
+		Integer id=(Integer) this.hibernateTemplate.save(user);
+		return id;
+	}
+
+}

@@ -1,0 +1,8 @@
+package com.springcore.autowired.annotation;
+
+public class Snippet {
+	List<Integer> rev=li.stream()
+	sorted(Comparator.reverseOrder())
+	.toList();
+}
+

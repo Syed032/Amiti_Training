@@ -1,0 +1,13 @@
+package com.amitihiber.service;
+
+import com.amitihiber.DAO.StudentDao;
+
+public class StudentService {
+	private StudentDao s=new StudentDao();
+	
+	public void addStudent(String name,String city)
+	{
+		StudentDAO s1=new StudentDAO()
+	}
+
+}

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="MavenProjectWizardLocationPage">
+		<list key="location">
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardArchetypePage">
+		<item key="catalog" value="internal"/>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="Maven2ProjectWizardArchifactPage">
+		<list key="package">
+			<item value="com.syed.ToDoApp"/>
+			<item value="com.aop.springaopconcept"/>
+			<item value="com.aop.aopconcept"/>
+			<item value="com.springcore"/>
+			<item value="com.amitihiber.Hibernate_SpringIntegration"/>
+			<item value="com.amitihiber.AnnotationHibernateDAO"/>
+			<item value="com.amitihiber.HQLHibernate"/>
+			<item value="com.amitihiber.HibernateProject"/>
+			<item value="com.amitihiber"/>
+		</list>
+		<list key="groupId">
+			<item value="com.syed"/>
+			<item value="com.aop"/>
+			<item value="com.springcore"/>
+			<item value="com.amitihiber"/>
+		</list>
+		<list key="artifactId">
+			<item value="ToDoApp"/>
+			<item value="springaopconcept"/>
+			<item value="aopconcept"/>
+			<item value="springcore"/>
+			<item value="Hibernate_SpringIntegration"/>
+			<item value="AnnotationHibernateDAO"/>
+			<item value="HQLHibernate"/>
+			<item value="HibernateProject"/>
+			<item value="hibernate-crash-course"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardArtifactPage">
+		<list key="groupId">
+		</list>
+		<list key="name">
+		</list>
+		<list key="artifactId">
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+</section>
